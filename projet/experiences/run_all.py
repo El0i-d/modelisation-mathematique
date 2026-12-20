@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
-SCRIPTS = ["h1_gradient", "h2_spectre", "h3_seuil", "h4_conditionnement", "h5_reference"]
+SCRIPTS = ["h1_gradient", "h2_spectre", "h3_seuil", "h3_cycles", "h4_conditionnement", "h5_reference"]
 
 
 def main():

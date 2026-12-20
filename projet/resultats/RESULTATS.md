@@ -50,6 +50,12 @@ Dépendance en λ (20 000 itérations) :
 
 Observé : le seuil mesuré approche 2/λ_max(H*) par au-dessus et se stabilise à +0,02 % entre 20 000 et 50 000 itérations ; la borne globale 2/L est pessimiste d'un facteur 15 à λ = 10⁻², de 1,9 à 25 selon λ. À λ = 10⁻¹ le mesuré (3,3080) est même 0,007 % *sous* la prédiction (dans la précision de la dichotomie, 3·10⁻⁴).
 
+## H3 bis — régime au-delà du seuil et premiers pas
+Script : `h3_cycles.py` — tableaux : `h3_cycles.md`, `h3_premiers_pas.md`
+
+- η = 9,2 à 9,6 : cycle de période 2 exacte (tolérance 10⁻⁹·‖w*‖), l'écart w − w* est porté à 98 % (η = 9,2) puis 83 % (η = 9,6) par le vecteur propre dominant v₁ de H*, avec changement de signe à chaque pas. η ≥ 9,8 : aucune période ≤ 128 ; la part de v₁ tombe à 38 % à η = 13.
+- Depuis w = 0 à η = 9 : λmax(H(0)) = 3,329 = L (σ' = 1/4 partout) ; le premier pas fait monter f − f* de 0,596 à 1,31 et fait tomber λmax(H) à 0,061 ; la courbure remonte ensuite vers 0,218 (atteinte vers k = 25).
+
 ## H4 — conditionnement
 Figures : `h4_brut_vs_standardise.png`, `h4_iterations_vs_kappa.png` — tableaux : `h4_conditionnement.md`, `h4_famille.md`
 
