@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# Supports de cours (non redistribués)
+*Cours de Christophe Guyeux.pdf

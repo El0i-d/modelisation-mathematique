@@ -1,0 +1,9 @@
+numpy
+scipy
+matplotlib
+networkx
+pillow
+scikit-learn
+jupyter
+nbconvert
+pytest
