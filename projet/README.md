@@ -164,7 +164,7 @@ Entre s = 1 et s = 4, κ(H*) ne bouge pas, mais les itérations doublent. Elles 
 
 ### H5 — Face à scipy
 
-| méthode | évaluations de ∇f | ‖w − w*‖ | exactitude test | temps |
+| méthode | évaluations de ∇f | ‖w − w*‖ | exactitude test | temps (indicatif) |
 |---|---|---|---|---|
 | L-BFGS-B, gradient dual | 33 | 1,3·10⁻⁷ | 98,2 % | 0,42 s |
 | L-BFGS-B, gradient analytique | 33 | 1,3·10⁻⁷ | 98,2 % | 0,01 s |
