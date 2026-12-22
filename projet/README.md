@@ -148,7 +148,7 @@ Juste au-dessus du seuil, l'itéré saute d'un côté à l'autre de w*, le long 
 | standardisées | 1,05·10⁵ | 21,8 | 3,33 | 1 234 |
 | brutes | 3,77·10¹² | 3,93·10⁶ | 4,25·10⁵ | non atteint en 20 000 (f − f* ≈ 0,08) |
 
-Les données brutes mélangent des aires de l'ordre de 1 000 et des lissés de l'ordre de 0,1. Le pas sûr est dicté par la variable la plus grande, et la variable la plus petite n'avance presque pas. Même standardisées, κ(XᵀX) reste à 10⁵ : rayon, périmètre et aire sont presque proportionnels, donc XᵀX est presque singulière. C'est la régularisation, pas la standardisation, qui ramène κ(H*) à 21,8.
+Les données brutes mélangent des aires de l'ordre de 1 000 et des lissés de l'ordre de 0,1. Le pas sûr est dicté par la variable la plus grande, et la variable la plus petite n'avance presque pas. Même standardisées, κ(XᵀX) reste à 10⁵ : rayon, périmètre et aire sont presque proportionnels, donc XᵀX est presque singulière. Pour ramener κ(H*) à 21,8, il faut les deux : la standardisation seule laisserait environ 10⁵ (en retirant λ de la hessienne à w*), et la régularisation seule laisse 3,93·10⁶ sur les données brutes.
 
 ![Itérations selon le conditionnement](resultats/h4_iterations_vs_kappa.png)
 
@@ -179,7 +179,7 @@ Le gradient dual coûte environ 80 fois le gradient analytique. Ce n'est pas un 
 
 1. Les données standardisées sont séparables : sans régularisation, il n'y a pas de minimum (voir Cadre).
 2. L'erreur sur σmax converge en (σ₂/σ₁)⁴, pas en (σ₂/σ₁)² (H2).
-3. La borne 2/L est fausse d'un facteur 15. Le premier pas fait d'ailleurs monter la perte avant de converger (H3).
+3. La borne 2/L est valide, mais 15 fois trop prudente. Le premier pas fait d'ailleurs monter la perte avant de converger (H3).
 4. Le seuil mesuré dépend du nombre d'itérations (H3).
 5. Le nombre d'itérations suit L/λmin(H*), pas κ(H*) (H4).
 
@@ -208,4 +208,17 @@ J'ai travaillé avec Claude (Anthropic) comme assistant, à toutes les étapes. 
 
 Les écarts au protocole (séparabilité, exposant 4, loi en L/λmin) sont apparus aux mesures. Ils n'ont pas été supposés d'avance.
 
-*[À compléter par Éloi : ce que j'ai vérifié moi-même — par exemple relu et compris `duaux.py`, refait tel calcul à la main, relancé `run_all.py`, contrôlé telle figure.]*
+**Ma part.** J'ai choisi le sujet parmi plusieurs pistes proposées, et fixé le cadre (travail solo, périmètre adapté à l'échéance). Le code et la première rédaction ont été produits avec l'assistant. Mon travail a ensuite été de vérifier ce qu'il avait calculé, de comprendre chaque résultat et de corriger ce qui n'allait pas. Voici ce que j'ai vérifié moi-même :
+
+- J'ai relancé les tests (8 réussis) et toutes les expériences (`run_all.py`, environ 3 min), puis regardé chaque figure.
+- J'ai recalculé  L = σmax²/(4n) + λ = 3,3295 et 2/L = 0,6007, à partir de σmax = 77,727 et n = 455, en retrouvant d'où vient le facteur 1/4 (σ' = σ(1 − σ) ≤ 1/4).
+- J'ai vérifié la règle du produit des nombres duaux (ε² = 0) et la dérivée σ' = σ(1 − σ), puis je les ai retrouvées dans `duaux.py`.
+- J'ai testé les duaux sur t(x) = sin(x)/x en x = 2 : la dérivée obtenue, −0,43539777…, est égale à cos(2)/2 − sin(2)/4 calculé à part.
+- J'ai observé moi-même le seuil : à η = 9,0 la descente converge ; à η = 9,3 la perte alterne entre 9,6·10⁻⁴ et 1,06·10⁻³, c'est le cycle d'ordre 2.
+- J'ai changé λ (0,1 au lieu de 0,01) : η = 3,2 converge, η = 3,4 non, ce qui encadre bien le seuil prédit de 3,308.
+- J'ai vérifié qu'en w = 0 la plus grande valeur propre de la hessienne vaut exactement L (3,3295), parce que σ'(0) = 1/4 pour toutes les tumeurs.
+- J'ai constaté que sans régularisation les données d'apprentissage sont séparables (perte ≈ 10⁻¹⁴, ‖w‖ ≈ 24 000, aucune erreur), ce qui justifie λ = 0,01.
+- J'ai relu tout ce README en confrontant chaque interprétation à sa figure.
+- Pour les TP : j'ai relancé les trois notebooks sans erreur, refait le calcul de stockage du TP1 (la compression ne gagne plus rien dès k = 277), vérifié les valeurs de PageRank du TP2 (`tp` 0,3167, `accueil` 0,2152), et refait le calcul du seuil de Rosenbrock du TP3 (2/1 506 ≈ 0,0013, donc 0,01 est 7,5 fois trop grand).
+
+**Ce que je n'ai pas vérifié en détail** : le code des scripts d'expériences H4 et H5 ligne par ligne, et la recherche de période des cycles (`h3_cycles.py`), dont je n'ai contrôlé que le résultat à η = 9,3.
